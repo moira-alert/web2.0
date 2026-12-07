@@ -20,6 +20,8 @@ export interface ApiErrorResponse {
 export interface ApiFeatureFlags {
     /** @example "new_year" */
     celebrationMode: string;
+    /** @example false */
+    holiday_calendar_enabled?: boolean;
     /** @example true */
     isPlottingAvailable: boolean;
     /** @example false */
@@ -338,6 +340,8 @@ export interface DtoSubscription {
     ignore_recoverings?: boolean;
     /** @example false */
     ignore_warnings?: boolean;
+    /** @example false */
+    mute_on_holidays?: boolean;
     plotting: MoiraPlottingData;
     /** Determines when Moira should monitor trigger */
     sched: MoiraScheduleData;
@@ -540,6 +544,11 @@ export interface DtoTrigger {
      * @example false
      */
     mute_new_metrics: boolean;
+    /**
+     * Supress events on holidays
+     * @example false
+     */
+    mute_on_holidays?: boolean;
     /**
      * Trigger name
      * @example "Not enough disk space left"
@@ -764,6 +773,11 @@ export interface DtoTriggerModel {
      */
     mute_new_metrics: boolean;
     /**
+     * Supress events on holidays
+     * @example false
+     */
+    mute_on_holidays?: boolean;
+    /**
      * Trigger name
      * @example "Not enough disk space left"
      */
@@ -898,6 +912,11 @@ export interface DtoTriggerNoisiness {
      * @example false
      */
     mute_new_metrics: boolean;
+    /**
+     * Supress events on holidays
+     * @example false
+     */
+    mute_on_holidays?: boolean;
     /**
      * Trigger name
      * @example "Not enough disk space left"
@@ -1294,6 +1313,8 @@ export interface MoiraSubscriptionData {
     ignore_recoverings?: boolean;
     /** @example false */
     ignore_warnings?: boolean;
+    /** @example false */
+    mute_on_holidays?: boolean;
     plotting: MoiraPlottingData;
     /** Determines when Moira should monitor trigger */
     sched: MoiraScheduleData;
@@ -1338,6 +1359,8 @@ export interface MoiraTrigger {
     id: string;
     /** @example false */
     mute_new_metrics: boolean;
+    /** @example false */
+    mute_on_holidays?: boolean;
     /** @example "Not enough disk space left" */
     name: string;
     /**
@@ -1418,6 +1441,8 @@ export interface MoiraTriggerCheck {
     last_check: MoiraCheckData;
     /** @example false */
     mute_new_metrics: boolean;
+    /** @example false */
+    mute_on_holidays?: boolean;
     /** @example "Not enough disk space left" */
     name: string;
     /**
