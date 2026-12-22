@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.18.0] - 2026-22-12
+
+### Added
+
+* Assign an owner team in the trigger editor, open its settings from the trigger details, and list the team's triggers from its team card. (#643)
+* On the hidden page /heavy-triggers you can find triggers by minimum metric count on the Heavy triggers page and export the results. (#667)
+* An optional color-blind mode uses distinct icons for trigger and metric states. (#668)
+* Configure how long WARN and ERROR conditions must persist before firing and how long each alert keeps firing during recovery. The metric list indicates when either delay is active. (#686)
+* Open a trigger target in Grafana Explore from the editor or trigger details when Grafana is configured for its cluster. (#695, #700)
+* When the holiday calendar is enabled, triggers can suppress alerts on holidays and subscriptions can defer delivery until their schedule resumes. (#706)
+* Preview a trigger description in the editor using recent events. The preview indicates when it uses demo data. (#710)
+
+### Fixed
+
+* Fixed start and end time editing in trigger schedules. (#669)
+* Restored missing mobile styles in production builds. (#676)
+* Fixed overlapping rows when expanding subscriptions in tag statistics and corrected the row-height helper import in the contacts table. (#678, #679)
+* Fixed the team transfer button staying disabled for eligible subscription selections. (#685)
+
 ## [2.17.0] - 2026-01-30
 
 * increased notification history ttl (#637)
