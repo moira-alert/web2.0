@@ -1,17 +1,19 @@
 import type { FC } from "react";
+import { useEffect } from "react";
 import { Button, Input } from "@skbkontur/react-ui";
 import { ValidationWrapperV1, tooltip } from "@skbkontur/react-ui-validations";
 import { IconPlusRegular16 } from "@skbkontur/icons/IconPlusRegular16";
 import { IconTrashCanRegular16 } from "@skbkontur/icons/IconTrashCanRegular16";
 import { v4 as uuidv4 } from "uuid";
 import classNames from "classnames/bind";
-import HelpTooltip from "../HelpTooltip/HelpTooltip";
-import { useIds } from "../../hooks/useIds";
+import HelpTooltip from "../../../HelpTooltip/HelpTooltip";
+import { useIds } from "../../../../hooks/useIds";
 import {
     getNextPaletteColor,
     getPaletteColorPreview,
+    normalizePaletteColor,
     validatePaletteColor,
-} from "../../helpers/plottingPalette";
+} from "../../../../helpers/plottingPalette";
 import styles from "./PlottingPaletteEditor.module.less";
 
 const cn = classNames.bind(styles);
@@ -23,6 +25,23 @@ type PlottingPaletteEditorProps = {
 
 const PlottingPaletteEditor: FC<PlottingPaletteEditorProps> = ({ palette, onChange }) => {
     const [ids, setIds] = useIds(palette.length);
+
+    useEffect(() => {
+        setIds((prevIds) => {
+            if (prevIds.length === palette.length) {
+                return prevIds;
+            }
+
+            if (prevIds.length > palette.length) {
+                return prevIds.slice(0, palette.length);
+            }
+
+            return [
+                ...prevIds,
+                ...Array.from({ length: palette.length - prevIds.length }, () => uuidv4()),
+            ];
+        });
+    }, [palette.length, setIds]);
 
     const handleColorChange = (index: number, value: string) => {
         onChange(palette.map((color, colorIndex) => (colorIndex === index ? value : color)));
@@ -68,6 +87,9 @@ const PlottingPaletteEditor: FC<PlottingPaletteEditorProps> = ({ palette, onChan
                                 placeholder="#89da59"
                                 data-tid={`Palette color ${index + 1}`}
                                 onValueChange={(value) => handleColorChange(index, value)}
+                                onBlur={() =>
+                                    handleColorChange(index, normalizePaletteColor(color))
+                                }
                             />
                         </ValidationWrapperV1>
                     </div>

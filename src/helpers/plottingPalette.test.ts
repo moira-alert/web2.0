@@ -3,6 +3,7 @@ import {
     getNextPaletteColor,
     getPaletteColorPreview,
     isValidPaletteColor,
+    normalizePaletteColor,
     validatePaletteColor,
 } from "./plottingPalette";
 
@@ -31,6 +32,13 @@ describe("plottingPalette helpers", () => {
         expect(getPaletteColorPreview("89da59")).toBe("#89da59");
         expect(getPaletteColorPreview("#abc")).toBe("#abc");
         expect(getPaletteColorPreview("invalid")).toBe("transparent");
+    });
+
+    test("normalizes valid colors to the backend format", () => {
+        expect(normalizePaletteColor(" #89da59 ")).toBe("89da59");
+        expect(normalizePaletteColor("abc")).toBe("abc");
+        expect(normalizePaletteColor(" #ABC ")).toBe("ABC");
+        expect(normalizePaletteColor("invalid")).toBe("invalid");
     });
 
     test("returns next default palette color and wraps around", () => {

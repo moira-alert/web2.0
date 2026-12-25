@@ -38,6 +38,15 @@ export const validatePaletteColor = (color: string): ValidationInfo | null => {
     return null;
 };
 
+export const normalizePaletteColor = (color: string): string => {
+    const trimmedColor = color.trim();
+    if (!isValidPaletteColor(trimmedColor)) {
+        return trimmedColor;
+    }
+
+    return trimmedColor.replace(/^#/, "");
+};
+
 export const getPaletteColorPreview = (color: string): string => {
     const trimmedColor = color.trim();
     if (!HEX_COLOR_PATTERN.test(trimmedColor)) {
