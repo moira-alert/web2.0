@@ -1244,6 +1244,11 @@ export interface MoiraNotificationEvent {
 export interface MoiraPlottingData {
     /** @example true */
     enabled: boolean;
+    /**
+     * @uniqueItems false
+     * @example ["89da59","90afc5"]
+     */
+    palette?: string[];
     /** @example "dark" */
     theme: string;
 }

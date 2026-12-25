@@ -67,6 +67,7 @@ export const WithData = {
                 plotting: {
                     enabled: true,
                     theme: "light",
+                    palette: ["#89da59", "#90afc5"],
                 },
             }}
         />
