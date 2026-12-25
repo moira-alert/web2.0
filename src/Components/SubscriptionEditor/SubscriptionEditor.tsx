@@ -18,6 +18,7 @@ import { Switcher } from "@skbkontur/react-ui";
 import { Flexbox } from "../Flexbox/FlexBox";
 import { Note } from "../Note/Note";
 import { useHasSystemTags } from "../../hooks/useSystemTags";
+import PlottingPaletteEditor from "../PlottingPaletteEditor/PlottingPaletteEditor";
 import classNames from "classnames/bind";
 
 import styles from "./SubscriptionEditor.module.less";
@@ -293,6 +294,12 @@ const SubscriptionEditor: FC<TSubscriptionEditorProps> = ({
                                 </span>
                                 Dark
                             </label>
+                            <PlottingPaletteEditor
+                                palette={plotting.palette ?? []}
+                                onChange={(palette) =>
+                                    onChange({ plotting: { ...plotting, palette } })
+                                }
+                            />
                         </div>
                     )}
                 </div>

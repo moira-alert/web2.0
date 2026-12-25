@@ -1246,6 +1246,8 @@ export interface MoiraPlottingData {
     enabled: boolean;
     /** @example "dark" */
     theme: string;
+    /** @example "89da59,90afc5" */
+    palette?: string[];
 }
 
 /** Determines when Moira should monitor trigger */
